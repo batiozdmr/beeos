@@ -35,7 +35,7 @@ jobs:
           sudo apt-get install -y -qq qemu-system-x86 ovmf
 
       - name: Derleme önbelleği (apt indirmeleri + önceki rootfs)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: /tmp/beeos-work
           key: beeos-work-${{ runner.os }}-${{ hashFiles('os/build.sh') }}
