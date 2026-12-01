@@ -18,7 +18,7 @@ jobs:
         run: |
           python tools/channels_health.py --json health.json | tee health.txt
           echo "broken=$(python -c 'import json;d=json.load(open("health.json"));print(sum(1 for c in d["channels"] if not c["ok"]))')" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: channels-health
           path: |
